@@ -1,0 +1,310 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+    position:relative;
+
+    background:linear-gradient(-45deg,
+    #4facfe,
+    #00f2fe,
+    #4a6cf7,
+    #7b61ff,
+    #00c6ff);
+
+    background-size:400% 400%;
+    animation:gradientBG 12s ease infinite;
+}
+
+/* Moving Glow Effect */
+
+body::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#7b61ff;
+    border-radius:50%;
+    filter:blur(150px);
+    top:-150px;
+    left:-150px;
+    animation:moveLeft 12s infinite alternate ease-in-out;
+}
+
+body::after{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#00d4ff;
+    border-radius:50%;
+    filter:blur(150px);
+    bottom:-150px;
+    right:-150px;
+    animation:moveRight 12s infinite alternate ease-in-out;
+}
+
+@keyframes gradientBG{
+
+    0%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+
+    100%{
+        background-position:0% 50%;
+    }
+
+}
+
+@keyframes moveLeft{
+
+    0%{
+        transform:translate(0,0);
+    }
+
+    100%{
+        transform:translate(250px,200px);
+    }
+
+}
+
+@keyframes moveRight{
+
+    0%{
+        transform:translate(0,0);
+    }
+
+    100%{
+        transform:translate(-250px,-200px);
+    }
+
+}
+
+/* Main Container */
+
+.container{
+    width:450px;
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.3);
+    border-radius:20px;
+    padding:25px;
+    position:relative;
+    z-index:100;
+    box-shadow:0 20px 50px rgba(0,0,0,0.25);
+}
+
+.container h1{
+    text-align:center;
+    color:white;
+    margin-bottom:20px;
+    font-size:32px;
+}
+
+/* Input Section */
+
+.input-section{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.input-section input{
+
+    padding:13px;
+    border:none;
+    outline:none;
+    border-radius:10px;
+    background:rgba(255,255,255,0.8);
+    font-size:16px;
+
+}
+
+.input-section input:focus{
+
+    box-shadow:0 0 10px #00c6ff;
+
+}
+
+/* Add Button */
+
+#addTaskBtn{
+
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(90deg,#0072ff,#00c6ff);
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+#addTaskBtn:hover{
+
+    transform:scale(1.03);
+
+}
+
+/* Task List */
+
+#taskList{
+
+    list-style:none;
+    margin-top:25px;
+
+}
+
+#taskList li{
+
+    background:rgba(255,255,255,.9);
+    border-radius:12px;
+    padding:15px;
+    margin-bottom:15px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+
+    transition:.3s;
+
+}
+
+#taskList li:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/* Task Text */
+
+.task-info{
+
+    flex:1;
+
+}
+
+.task-info h3{
+
+    color:#222;
+    margin-bottom:6px;
+
+}
+
+.task-info p{
+
+    color:#555;
+    font-size:14px;
+
+}
+
+.completed h3{
+
+    text-decoration:line-through;
+    color:green;
+
+}
+
+/* Buttons */
+
+.actions{
+
+    display:flex;
+    gap:8px;
+
+}
+
+.actions button{
+
+    border:none;
+    color:white;
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+.complete-btn{
+
+    background:#28a745;
+
+}
+
+.complete-btn:hover{
+
+    background:#1d8c37;
+
+}
+
+.edit-btn{
+
+    background:#007bff;
+
+}
+
+.edit-btn:hover{
+
+    background:#0056d6;
+
+}
+
+.delete-btn{
+
+    background:#dc3545;
+
+}
+
+.delete-btn:hover{
+
+    background:#b81d2c;
+
+}
+
+/* Responsive */
+
+@media(max-width:500px){
+
+.container{
+
+    width:95%;
+
+}
+
+#taskList li{
+
+    flex-direction:column;
+    align-items:flex-start;
+
+}
+
+.actions{
+
+    width:100%;
+    justify-content:space-between;
+
+}
+
+.actions button{
+
+    flex:1;
+
+}
+
+}
